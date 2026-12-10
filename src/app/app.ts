@@ -12,8 +12,6 @@ import type { Meeting, State } from "./models";
 import { meetingStatus, upcomingMeetings } from "./meetings";
 import { warsawDateTimeToIso } from "./time";
 
-const THEME_STORAGE_KEY = "kawa-syloe.theme";
-
 type View = "order" | "meetings" | "create" | "users" | "passwords";
 type Action =
   | "init"
@@ -37,7 +35,6 @@ type Action =
 })
 export class App implements OnInit, OnDestroy {
   readonly api = inject(CoffeeService);
-  readonly coffeeTheme = signal(false);
   readonly data = signal<State | null>(null);
   readonly now = signal(Date.now());
   readonly loading = signal(true);
@@ -144,30 +141,8 @@ export class App implements OnInit, OnDestroy {
   meetingDate = "";
 
   async ngOnInit(): Promise<void> {
-    try {
-      this.applyTheme(localStorage.getItem(THEME_STORAGE_KEY) === "coffee");
-    } catch {
-      // Keep the default theme if the browser blocks storage.
-    }
     this.clockTimer ??= setInterval(() => this.updateClock(), 30_000);
     await this.load();
-  }
-  toggleTheme(): void {
-    const coffee = !this.coffeeTheme();
-    this.applyTheme(coffee);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, coffee ? "coffee" : "green");
-    } catch {
-      // The switch still works for this visit.
-    }
-  }
-  private applyTheme(coffee: boolean): void {
-    this.coffeeTheme.set(coffee);
-    if (typeof document === "undefined") return;
-    document.documentElement.dataset.theme = coffee ? "coffee" : "green";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute(
-      "content", coffee ? "#603c29" : "#28473a",
-    );
   }
   ngOnDestroy(): void {
     clearInterval(this.clockTimer);

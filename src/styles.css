@@ -3,21 +3,6 @@
   color: var(--ink);
   background: var(--page);
   font-synthesis: none;
-  --ink: #243b30;
-  --page: #f7f7f2;
-  --surface: #fff;
-  --accent: #28473a;
-  --accent-hover: #3b5a47;
-  --selected: #edf3e7;
-  --success-text: #255537;
-  --success-bg: #eef5ea;
-  --success-toast: #254c36;
-  --line: #d8ddd5;
-  --muted: #59665d;
-  --input-line: #aeb9ad;
-  --button-line: #b5c0b3;
-}
-:root[data-theme="coffee"] {
   --ink: #392820;
   --page: #f4eadd;
   --surface: #fffaf3;
@@ -86,24 +71,6 @@ a {
 .brand-icon {
   color: var(--accent);
   flex: none;
-}
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  white-space: nowrap;
-}
-.theme-toggle[aria-pressed="true"] {
-  background: var(--selected);
-  border-color: var(--accent);
-}
-.theme-swatch {
-  width: 15px;
-  height: 15px;
-  border: 1px solid #603c29;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #603c29 50%, #f0ddc5 50%);
 }
 .account {
   display: flex;
@@ -495,9 +462,6 @@ th {
     flex: 1 0 100%;
     justify-content: flex-end;
     gap: 6px;
-  }
-  .theme-toggle {
-    padding-inline: 10px;
   }
   main {
     padding: 16px 16px 32px;

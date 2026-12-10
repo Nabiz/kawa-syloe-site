@@ -142,6 +142,16 @@ requestów do API przy wyświetlaniu menu.
 Migracje są wersjonowane w Gicie. Wykonaj je w SQL Editor — GitHub Actions
 publikuje tylko frontend i nie aktualizuje automatycznie produkcyjnej bazy.
 
+### Gorąca Czekolada i Kawa Mrożona — aktualizacja katalogu
+
+W SQL Editor Supabase uruchom **`supabase/migrations/20261210_more_drinks.sql`**.
+Wymaga migracji `20261021_coffee_types.sql`. Dopisuje do katalogu **Gorącą Czekoladę**
+i **Kawę Mrożoną**, które admin może wybrać podczas tworzenia nowych spotkań.
+Nie zmienia menu już utworzonych spotkań ani dotychczasowych zamówień.
+Można ją powtórzyć bez tworzenia duplikatów. Nie uruchamiaj ponownie `schema.sql`.
+
+Interfejs używa na stałe motywu kawowego, bez przełącznika palety.
+
 ### Uproszczony interfejs i długie sesje — aktualizacja przed pilotażem
 
 W SQL Editor uruchom plik **`supabase/migrations/20261022_long_sessions.sql`**.

@@ -6,9 +6,6 @@
       <path d="M24 13v5m10-5v5" stroke="#f5eddb" stroke-width="3" stroke-linecap="round" />
     </svg>Kawa Syloe
   </a>
-  <button type="button" class="secondary theme-toggle" [attr.aria-pressed]="coffeeTheme()" (click)="toggleTheme()">
-    <span class="theme-swatch" aria-hidden="true"></span>Motyw kawowy
-  </button>
   @if (data(); as state) {
   <div class="account">
     <span>{{ state.user.firstName }} {{ state.user.lastName }}{{ state.user.isGuest ? ' (gość)' : '' }}</span>
