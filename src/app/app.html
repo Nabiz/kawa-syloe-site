@@ -398,15 +398,17 @@
       <label
         class="coffee-card"
         [class.selected]="selectedCoffee() === coffee.name"
+        [class.unavailable]="isCoffeeUnavailable(coffee.name)"
       >
         <input
           type="radio"
           name="coffee"
           [value]="coffee.name"
+          [disabled]="isCoffeeUnavailable(coffee.name)"
           [ngModel]="selectedCoffee()"
           (ngModelChange)="chooseCoffee($event)"
         />
-        <span><strong>{{ coffee.name }}</strong></span>
+        <span><strong>{{ coffee.name }}</strong>@if (isCoffeeUnavailable(coffee.name)) {<small>Niedostępne na tym spotkaniu</small>}</span>
       </label>
       }
     </div>
@@ -432,7 +434,7 @@
       <button
         class="primary"
         (click)="saveOrder()"
-        [disabled]="busy() || !selectedCoffee() || isClosed(meeting())"
+        [disabled]="busy() || !selectedCoffee() || isClosed(meeting()) || isCoffeeUnavailable(selectedCoffee())"
       >
         {{ busy() && action() === 'save' ? 'Zapisywanie…' : 'Zapisz wybór' }}
       </button>

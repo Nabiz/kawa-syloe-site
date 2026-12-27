@@ -246,8 +246,14 @@ export class App implements OnInit, OnDestroy {
     this.clearFeedback();
   }
   chooseCoffee(name: string): void {
+    if (this.isCoffeeUnavailable(name)) return;
     this.selectedCoffee.set(name);
     this.clearFeedback();
+  }
+  isCoffeeUnavailable(name: string): boolean {
+    // Temporary restriction for the 27 December meeting only.
+    return this.meeting()?.id === "f3e410ff-6ab3-46ef-96c4-66d3046585eb" &&
+      (name === "Kawa Mrożona" || name === "Gorąca Czekolada");
   }
   isClosed(meeting?: Meeting): boolean {
     return !!meeting && meetingStatus(meeting, this.now()) === "finished";
@@ -398,6 +404,8 @@ export class App implements OnInit, OnDestroy {
       if (!id || this.isClosed(this.meeting()))
         throw new Error("Zamówienia na to spotkanie są zamknięte.");
       if (!coffee) throw new Error("Wybierz kawę lub herbatę.");
+      if (this.isCoffeeUnavailable(coffee))
+        throw new Error("Ten napój jest niedostępny na tym spotkaniu. Wybierz inny.");
       await this.api.saveOrder(id, coffee);
       this.confirmedWrites.update((values) => ({ ...values, [id]: coffee }));
       this.notify(`Zapisano: ${coffee}.`);
