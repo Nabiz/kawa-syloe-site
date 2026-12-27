@@ -349,10 +349,6 @@ time strong {
   border-color: var(--accent);
   background: var(--selected);
 }
-.coffee-card.unavailable {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
 .coffee-card span {
   min-width: 0;
   display: flex;

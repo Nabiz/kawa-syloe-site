@@ -395,21 +395,21 @@
     <legend>Wybierz kawę lub herbatę</legend>
     <div class="coffee-grid">
       @for (coffee of coffees(); track coffee.name) {
+      @if (!isCoffeeUnavailable(coffee.name)) {
       <label
         class="coffee-card"
         [class.selected]="selectedCoffee() === coffee.name"
-        [class.unavailable]="isCoffeeUnavailable(coffee.name)"
       >
         <input
           type="radio"
           name="coffee"
           [value]="coffee.name"
-          [disabled]="isCoffeeUnavailable(coffee.name)"
           [ngModel]="selectedCoffee()"
           (ngModelChange)="chooseCoffee($event)"
         />
-        <span><strong>{{ coffee.name }}</strong>@if (isCoffeeUnavailable(coffee.name)) {<small>Niedostępne na tym spotkaniu</small>}</span>
+        <span><strong>{{ coffee.name }}</strong></span>
       </label>
+      }
       }
     </div>
   </fieldset>
